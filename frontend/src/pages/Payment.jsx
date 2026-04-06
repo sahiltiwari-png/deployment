@@ -60,9 +60,11 @@ const Payment = () => {
       
       if (transaction.status === 'SUCCESS') {
         toast.success('Payment Successful!');
-        setTimeout(() => navigate('/orders'), 3000);
+        // Keep status state to show the success UI
+        setStatus('SUCCESS');
       } else {
         toast.error('Payment Failed! Please try again.');
+        setStatus('FAILED');
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message || 'Payment failed');
@@ -137,7 +139,15 @@ const Payment = () => {
 
             <div className="flex flex-col gap-3">
               <button
-                onClick={() => status === 'SUCCESS' ? navigate('/orders') : setStatus(null)}
+                onClick={() => {
+                  if (status === 'SUCCESS') {
+                    // Set flag to auto-open tracking on orders page
+                    localStorage.setItem('auto_track_order', orderId);
+                    navigate('/orders');
+                  } else {
+                    setStatus(null);
+                  }
+                }}
                 className="w-full py-4 bg-primary text-white rounded-2xl font-black italic tracking-tight hover:bg-primary-dark transition-all shadow-xl shadow-primary/20 active:scale-95"
               >
                 {status === 'SUCCESS' ? 'Track My Order' : 'Try Another Method'}

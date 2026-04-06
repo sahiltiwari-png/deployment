@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Dynamically set baseURL for deployment and local dev
-const defaultLocalURL = 'http://localhost:5000/api';
+const defaultLocalURL = 'http://localhost:5006/api';
 const envURL = import.meta.env.VITE_API_URL;
 const baseURL = envURL || defaultLocalURL;
 

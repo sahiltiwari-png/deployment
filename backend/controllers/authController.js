@@ -78,11 +78,26 @@ const login = async (req, res) => {
         }
 
         const { email, password } = req.body;
+        console.log(`--- LOGIN DEBUG START ---`);
+        console.log(`Email: ${email}`);
+        console.log(`Password provided: ${password}`);
 
         // Check for user email
         const user = await User.findOne({ email }).select('+password');
 
-        if (user && (await user.matchPassword(password))) {
+        if (!user) {
+            console.log(`USER NOT FOUND IN DB for email: ${email}`);
+            return sendError(res, 401, 'Invalid email or password');
+        }
+
+        console.log(`USER FOUND: ${user.email}, Role: ${user.role}`);
+        console.log(`Hashed password in DB: ${user.password}`);
+
+        const isMatch = await user.matchPassword(password);
+        console.log(`BCRYPT MATCH RESULT: ${isMatch}`);
+        console.log(`--- LOGIN DEBUG END ---`);
+
+        if (isMatch) {
             return sendResponse(res, 200, 'Login successful', {
                 _id: user._id,
                 name: user.name,
@@ -95,7 +110,7 @@ const login = async (req, res) => {
             return sendError(res, 401, 'Invalid email or password');
         }
     } catch (error) {
-        console.error(error);
+        console.error('CRITICAL LOGIN ERROR:', error);
         return sendError(res, 500, 'Server error');
     }
 };

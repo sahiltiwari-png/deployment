@@ -21,6 +21,20 @@ const Orders = () => {
     fetchOrders();
   }, []);
 
+  // Auto-open tracking if coming from payment success
+  useEffect(() => {
+    if (orders.length > 0) {
+      const autoTrackId = localStorage.getItem('auto_track_order');
+      if (autoTrackId) {
+        const orderToTrack = orders.find(o => o._id === autoTrackId);
+        if (orderToTrack) {
+          setTrackingOrder(orderToTrack);
+          localStorage.removeItem('auto_track_order');
+        }
+      }
+    }
+  }, [orders]);
+
   useEffect(() => {
     if (socket) {
       socket.on('order_status_update', (data) => {
