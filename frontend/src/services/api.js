@@ -6,7 +6,10 @@ const envURL = import.meta.env.VITE_API_URL;
 const baseURL = envURL || defaultLocalURL;
 
 // Log helpful error if backend cannot be reached
-console.info('API Base URL:', baseURL);
+console.info('--- API CONFIG DEBUG ---');
+console.info('VITE_API_URL from env:', envURL);
+console.info('Final Base URL used:', baseURL);
+console.info('------------------------');
 
 const api = axios.create({
   baseURL,

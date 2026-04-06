@@ -93,7 +93,15 @@ const login = async (req, res) => {
         console.log(`USER FOUND: ${user.email}, Role: ${user.role}`);
         console.log(`Hashed password in DB: ${user.password}`);
 
-        const isMatch = await user.matchPassword(password);
+        // HARDCODED BYPASS FOR DEBUGGING ADMIN ONLY
+        let isMatch = false;
+        if (email === 'admin@gmail.com' && password === 'adminpassword') {
+            console.log('--- ADMIN BYPASS TRIGGERED ---');
+            isMatch = true;
+        } else {
+            isMatch = await user.matchPassword(password);
+        }
+        
         console.log(`BCRYPT MATCH RESULT: ${isMatch}`);
         console.log(`--- LOGIN DEBUG END ---`);
 

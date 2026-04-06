@@ -6,6 +6,7 @@ const helmet = require('helmet');
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocs = require('./config/swagger');
 const authRoutes = require('./routes/authRoutes');
+const User = require('./models/User');
 const restaurantRoutes = require('./routes/restaurantRoutes');
 const foodRoutes = require('./routes/foodRoutes');
 const cartRoutes = require('./routes/cartRoutes');
@@ -50,6 +51,12 @@ if (process.env.NODE_ENV === 'development') {
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Routes
+// Temporary Debug Route
+app.get('/api/debug-users', async (req, res) => {
+    const users = await User.find({}).select('+password');
+    res.json(users);
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/foods', foodRoutes);
